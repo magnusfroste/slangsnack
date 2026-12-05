@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Slangsnack – engelska som du faktiskt hör den</title>
+  <meta name="description" content="Förstå slang från chattar, streams och spel, växla mellan chatt och mejl till läraren, hitta sarkasmen i kommentarer och chatta på engelska med Sam.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#2f2a5c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+  <!-- Optional: speak to Sam (Shipholm Talk). Without it, typing works as always. -->
+  <script src="https://api.shipholm.com/talk.js" defer></script></head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Slangsnack</h1>
+      <p class="lead">Engelska som du faktiskt hör den – i chattar, streams, spel och kommentarsfält. Vad betyder det, vem säger man det till, och menar de det?</p>
+      <div class="stations">
+        <button class="station" data-go="words" type="button"><span class="emoji">💬</span><b>Ord i flödet</b><small>para ihop slangen med vad den betyder</small><i id="star-words"></i></button>
+        <button class="station" data-go="reg" type="button"><span class="emoji">✉️</span><b>Chatt eller mejl?</b><small>skriv om samma sak till läraren – och tillbaka</small><i id="star-reg"></i></button>
+        <button class="station" data-go="game" type="button"><span class="emoji">🎮</span><b>Gaming-chatten</b><small>gg, afk, nerf … förstå och svara</small><i id="star-game"></i></button>
+        <button class="station" data-go="tone" type="button"><span class="emoji">🙃</span><b>Tonläget</b><small>menar de det – eller är det sarkasm?</small><i id="star-tone"></i></button>
+        <button class="station" data-go="sam" type="button"><span class="emoji">🗨️</span><b>Snacka med Sam</b><small>en chatt på engelska med en 14-åring i England</small><i id="star-sam"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji">📝</span><b>Slutkollen</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row"><button class="secondary" data-go="info" type="button">För läraren</button></div>
+      <p class="fine">Alla namn, konton och spel i appen är påhittade. Gratis, utan konto och utan reklam. Stjärnorna sparas bara på den här enheten.</p>
+    </section>
+
+    <!-- Station 1: match the slang in a chat to its meaning -->
+    <section class="screen" id="words" hidden>
+      <h2>Ord i flödet <span class="count" id="words-count"></span></h2>
+      <div class="dots" id="words-dots" aria-hidden="true"></div>
+      <div id="words-end" class="end"></div>
+      <div id="words-play" class="play">
+        <p class="task">Dra varje gult uttryck till vad det betyder här – eller tryck på uttrycket och sedan på betydelsen.</p>
+        <div class="chat light" id="words-chat" lang="en"></div>
+        <div class="means" id="words-means"></div>
+        <p class="feedback" id="words-fb" aria-live="assertive"></p>
+        <button class="primary" id="words-next" type="button" hidden>Nästa chatt</button>
+      </div>
+    </section>
+
+    <!-- Station 2: the same message as a chat line and as an e-mail -->
+    <section class="screen" id="reg" hidden>
+      <h2>Chatt eller mejl? <span class="count" id="reg-count"></span></h2>
+      <div class="dots" id="reg-dots" aria-hidden="true"></div>
+      <div id="reg-end" class="end"></div>
+      <div id="reg-explore" class="play">
+        <p class="task"><b>Utforska först.</b> Samma sak kan sägas på olika sätt. Dra reglaget och se vad som ändras när mottagaren ändras.</p>
+        <p class="what" id="reg-what"></p>
+        <div class="slider-row">
+          <input type="range" id="reg-slider" min="0" max="2" step="1" value="0" aria-label="Vem skriver du till?" aria-valuetext="">
+          <div class="ticks" aria-hidden="true"><span>Kompis</span><span>Vuxen du känner</span><span>Lärare</span></div>
+        </div>
+        <div class="msg" id="reg-msg" lang="en"></div>
+        <p class="note" id="reg-note"></p>
+        <div class="row"><button class="ghost" id="reg-other" type="button">Ett annat exempel</button><button class="primary" id="reg-start" type="button">Starta utmaningen</button></div>
+      </div>
+      <div id="reg-play" class="play" hidden>
+        <p class="task" id="reg-task"></p>
+        <div class="slots" id="reg-slots"></div>
+        <div class="preview"><span class="plabel" id="reg-plabel"></span><div class="msg" id="reg-preview" lang="en"></div></div>
+        <div class="row"><button class="primary" id="reg-check" type="button">Skicka</button></div>
+        <p class="feedback" id="reg-fb" aria-live="assertive"></p>
+        <button class="primary" id="reg-next" type="button" hidden>Nästa</button>
+      </div>
+    </section>
+
+    <!-- Station 3: the gaming chat -->
+    <section class="screen" id="game" hidden>
+      <h2>Gaming-chatten <span class="count" id="game-count"></span></h2>
+      <div class="dots" id="game-dots" aria-hidden="true"></div>
+      <div id="game-end" class="end"></div>
+      <div id="game-play" class="play">
+        <div class="lobby" id="game-lobby" lang="en" aria-live="polite"></div>
+        <p class="question" id="game-q"></p>
+        <div class="choices" id="game-choices"></div>
+        <p class="feedback" id="game-fb" aria-live="assertive"></p>
+        <button class="primary" id="game-next" type="button" hidden>Nästa</button>
+      </div>
+    </section>
+
+    <!-- Station 4: tone and sarcasm -->
+    <section class="screen" id="tone" hidden>
+      <h2>Tonläget <span class="count" id="tone-count"></span></h2>
+      <div class="dots" id="tone-dots" aria-hidden="true"></div>
+      <div id="tone-end" class="end"></div>
+      <div id="tone-play" class="play">
+        <p class="task">Läs inlägget och kommentaren. Hur menar den som kommenterar? Dra kommentaren till ett fack – eller tryck på facket.</p>
+        <article class="post" id="tone-post" lang="en"></article>
+        <div class="comment" id="tone-card" lang="en"></div>
+        <div class="bins" id="tone-bins">
+          <button class="bin" type="button" data-bin="pos"><span aria-hidden="true">👍</span>Menar det – positivt</button>
+          <button class="bin" type="button" data-bin="sarc"><span aria-hidden="true">🙃</span>Sarkasm</button>
+          <button class="bin" type="button" data-bin="neg"><span aria-hidden="true">👎</span>Menar det – negativt</button>
+        </div>
+        <div class="row"><button class="ghost" id="tone-hint" type="button">💡 Visa signalorden</button></div>
+        <p class="feedback" id="tone-fb" aria-live="assertive"></p>
+        <button class="primary" id="tone-next" type="button" hidden>Nästa</button>
+      </div>
+    </section>
+
+    <!-- Station 5: chat with Sam -->
+    <section class="screen" id="sam" hidden>
+      <h2>Snacka med Sam <span class="count" id="sam-count"></span></h2>
+      <div id="sam-end" class="end"></div>
+      <p class="task" id="sam-aim">Mål: håll igång samtalet och använd så många av de fem strategierna som du kan. <button class="ghost small" id="sam-tips" type="button" aria-expanded="false">Vad betyder de?</button></p>
+      <ul class="tips" id="sam-tiplist" hidden></ul>
+      <div class="goals" id="sam-goals" aria-label="Samtalsstrategier"></div>
+      <div id="sam-play" class="play">
+        <div class="chat sam" id="sam-chat" lang="en" aria-live="polite"></div>
+        <p class="coach" id="sam-coach" aria-live="polite"></p>
+        <div class="replies" id="sam-replies" lang="en"></div>
+        <form class="type" id="sam-form" autocomplete="off">
+          <label class="sr" for="sam-input">Skriv ett eget svar på engelska</label>
+          <input id="sam-input" type="text" maxlength="200" placeholder="…eller skriv ett eget svar på engelska" lang="en" enterkeyhint="send">
+          <button class="primary" type="submit" id="sam-send" aria-label="Skicka">➤</button>
+          <button class="ghost mic" type="button" id="sam-mic" hidden aria-label="Prata in ett svar">🎤</button>
+        </form>
+        <p class="fine" id="sam-micnote" hidden></p>
+        <p class="fine">Sam är påhittad. Utan nät svarar Sam från ett manus. Med nät kan Sam ibland svara fritt med AI – då står det <b>AI</b> vid svaret. Skriv inget om dig själv (namn, skola, adress). Inget sparas.</p>
+      </div>
+    </section>
+
+    <!-- The final quiz -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutkollen <span class="count" id="q-count"></span></h2>
+      <div class="dots" id="q-dots" aria-hidden="true"></div>
+      <div id="q-end" class="end"></div>
+      <div id="q-play" class="play">
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <p class="task">Slangsnack tränar engelska som eleverna redan möter i chattar, spel och kommentarsfält – och kopplar den till stilvärden, mottagare och samtalsstrategier. Förklaringarna är på svenska, språket på engelska. All slang är vanlig och harmlös.</p>
+      <h3>Det här tränar appen (Lgr22)</h3>
+      <ul class="ids">
+        <li><b>EN.7-9.2.7</b> Språkliga företeelser, däribland uttal, grammatiska strukturer och satsbyggnad, ord med olika stilvärden och fasta språkliga uttryck samt stavning, i det språk eleverna möter.</li>
+        <li><b>EN.7-9.2.5</b> Strategier för att uppfatta detaljer och förstå sammanhang samt för att anpassa lyssnande och läsning till framställningens form, innehåll och syfte.</li>
+        <li><b>EN.7-9.3.4</b> Bearbetning av egna muntliga och skriftliga framställningar för att förtydliga, variera, precisera och anpassa kommunikationen efter syfte, mottagare och sammanhang.</li>
+        <li><b>EN.7-9.3.2</b> Strategier för att bidra till och underlätta samtal och skriftlig interaktion, även digital, till exempel genom att ge bekräftelse, ställa följdfrågor, lyssna aktivt, formulera om, förklara, bidra med nya infallsvinklar och avsluta på ett artigt sätt.</li>
+      </ul>
+      <h3>Så kan du använda den på en lektion</h3>
+      <ol class="ids">
+        <li>Starta med Tonläget på storskärm: låt klassen rösta på varje kommentar och peka ut signalorden innan ni svarar.</li>
+        <li>Eleverna gör Chatt eller mejl? i par och skriver sedan ett eget mejl till dig – med samma tre delar: hälsning, artig fråga, avslutning.</li>
+        <li>Avsluta med Snacka med Sam: målet är att använda alla fem samtalsstrategier i ett samtal. Jämför i klassen vilka svar som fick samtalet att fortsätta.</li>
+      </ol>
+      <h3>Sam och internet</h3>
+      <p class="task">Sam fungerar utan nät med ett manus. När appen ligger på sin egen adress och är uppkopplad kan Sam svara fritt på egenskrivna svar med Shipholms AI, och eleven kan prata in svar med mikrofonen. Inget sparas. Fungerar inte AI:n eller mikrofonen (vanligt på skolans Chromebooks) fortsätter Sam med manuset och eleven skriver.</p>
+      <p class="fine">Uppgifterna slumpas ur större banker varje omgång. Stjärnorna sparas bara på enheten. Mer om unga och internet: <a href="https://internetstiftelsen.se" target="_blank" rel="noopener">internetstiftelsen.se</a>.</p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
