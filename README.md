@@ -1,15 +1,38 @@
-# Slangsnack – engelska som du faktiskt hör den (åk 7–9)
+# Slangsnack – engelska som du faktiskt hör den
 
-En skolapp för Skolappar.org. Eleven möter engelska som den låter i chattar, streams, spel och
-kommentarsfält: förstår vanlig slang i sitt sammanhang, skriver om samma sak från chatt till mejl till
-läraren och tillbaka, förstår och svarar i en spelchatt, läser av ton och sarkasm i kommentarer och
-chattar med Sam, en påhittad 14-åring från England. Förklaringarna är på svenska, språket på engelska.
-All slang är vanlig och harmlös. Alla namn, konton, spel och band är påhittade.
+Förstå slang från chattar, spel och kommentarer, skriv om samma sak från chatt till mejl till läraren och chatta på engelska med Sam.
 
-Ren HTML, CSS och JavaScript utan byggsteg. `core.js` är Skolappars motor från startmallen "stationer"
-(oförändrad), `content.js` är innehållet, `app.js` stationerna och `app.css` utseendet.
+![Slangsnack – engelska som du faktiskt hör den](https://www.skolappar.org/images/273e4aba00379acc3d95ea888403456c.png)
+
+**Spela:** https://slangsnack.skolappar.org · **På Skolappar:** [skolappar.org/app/slangsnack](https://www.skolappar.org/app/slangsnack) · öppen källkod (MIT)
+
+## Om appen
+
+Slangsnack tränar engelska som eleverna redan möter i chattar, spel, streams och kommentarsfält. Eleven parar ihop vanlig, harmlös slang med vad den betyder i sammanhanget, växlar stil mellan chatt och mejl till läraren, förstår och svarar i en spelchatt och avgör om en kommentar är menad positivt, negativt eller sarkastiskt. I Snacka med Sam håller eleven igång ett samtal på engelska – skrivet eller pratat – och tränar fem samtalsstrategier: bekräfta, följdfråga, be om förklaring, berätta själv och avsluta artigt. Förklaringarna är på svenska och språket på engelska.
+
+## Läroplanen
+
+Slangsnack följer Lgr22 och tränar det här centrala innehållet:
+
+- **Engelska, åk 7–9 – Lyssna och läsa – reception:** Strategier för att uppfatta detaljer och förstå sammanhang samt för att anpassa lyssnande och läsning till framställningens form, innehåll och syfte. (EN.7-9.2.5)
+- **Engelska, åk 7–9 – Lyssna och läsa – reception:** Språkliga företeelser, däribland uttal, grammatiska strukturer och satsbyggnad, ord med olika stilvärden och fasta språkliga uttryck samt stavning, i det språk eleverna möter. (EN.7-9.2.7)
+- **Engelska, åk 7–9 – Tala, skriva och samtala – produktion och interaktion:** Strategier för att bidra till och underlätta samtal och skriftlig interaktion, även digital, till exempel genom att ge bekräftelse, ställa följdfrågor, lyssna aktivt, formulera om, förklara, bidra med nya infallsvinklar och avsluta på ett artigt sätt. (EN.7-9.3.2)
+- **Engelska, åk 7–9 – Tala, skriva och samtala – produktion och interaktion:** Bearbetning av egna muntliga och skriftliga framställningar för att förtydliga, variera, precisera och anpassa kommunikationen efter syfte, mottagare och sammanhang. (EN.7-9.3.4)
+
+## Om Skolappar
+
+Slangsnack är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Slangsnack körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Stationer
+
 1. **Ord i flödet** – två chattar med fyra markerade uttryck var (ur 36); dra uttrycket till rätt betydelse
    (eller tryck på uttrycket och sedan betydelsen). Missade uttryck kommer tillbaka i chatt två.
 2. **Chatt eller mejl?** – först ett reglage: samma meddelande till en kompis, en vuxen du känner och en lärare,
@@ -25,6 +48,7 @@ Ren HTML, CSS och JavaScript utan byggsteg. `core.js` är Skolappars motor från
 6. **Slutkollen** – åtta blandade frågor (ur 28), ett försök per fråga, förklaring efter varje svar och repris.
 
 ## Sam, AI och mikrofon
+
 Sam fungerar helt utan nät med manus. Två valfria tillägg (de enda externa anropen utöver Skolappars kodsnutt):
 - Egenskrivna svar skickas till `POST https://api.shipholm.com/ai/slangsnack` (`{"messages":[{"role":"user","content":…}]}`
   → `{"text":…}`). Svaret visas med märket **AI**. Vid fel, inget nät eller annan adress än appens egen: tyst tillbaka till manuset.
@@ -32,14 +56,17 @@ Sam fungerar helt utan nät med manus. Två valfria tillägg (de enda externa an
   (`ShipholmTalk.start()`, `rec.ask({messages, voice:"alma", speed:1, speak:true})`). Utan den (eller om mikrofonen
   är blockerad, vanligt på skolans Chromebooks) skriver eleven som vanligt.
 
-## Lgr22
-- **EN.7-9.2.7** Språkliga företeelser, däribland uttal, grammatiska strukturer och satsbyggnad, ord med olika stilvärden och fasta språkliga uttryck samt stavning, i det språk eleverna möter.
-- **EN.7-9.2.5** Strategier för att uppfatta detaljer och förstå sammanhang samt för att anpassa lyssnande och läsning till framställningens form, innehåll och syfte.
-- **EN.7-9.3.4** Bearbetning av egna muntliga och skriftliga framställningar för att förtydliga, variera, precisera och anpassa kommunikationen efter syfte, mottagare och sammanhang.
-- **EN.7-9.3.2** Strategier för att bidra till och underlätta samtal och skriftlig interaktion, även digital, till exempel genom att ge bekräftelse, ställa följdfrågor, lyssna aktivt, formulera om, förklara, bidra med nya infallsvinklar och avsluta på ett artigt sätt.
-
-Även `curriculum.json`.
-
 ## Speldata
+
 `window.skolappar?.event(...)`: `round_start` och `level` (stationens nummer 1–6) när en station startar,
 `round_done` med procent när den är klar, `hint` vid fel svar och ledtrådar, `sound_off` när ljudet stängs av.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
